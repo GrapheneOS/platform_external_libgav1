@@ -15,12 +15,11 @@
 #include "src/utils/entropy_decoder.h"
 
 #include <cassert>
+#include <cstdint>
 #include <cstring>
 
 #include "src/utils/common.h"
-#include "src/utils/compiler_attributes.h"
 #include "src/utils/constants.h"
-#include "src/utils/cpu.h"
 
 #if defined(__ARM_NEON__) || defined(__aarch64__) || \
     (defined(_MSC_VER) && defined(_M_ARM))
@@ -564,10 +563,6 @@ inline EntropyDecoder::WindowSize HostToBigEndian(
 }
 
 }  // namespace
-
-#if !LIBGAV1_CXX17
-constexpr int EntropyDecoder::kWindowSize;  // static.
-#endif
 
 EntropyDecoder::EntropyDecoder(const uint8_t* data, size_t size,
                                bool allow_update_cdf)

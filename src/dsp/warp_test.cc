@@ -32,7 +32,6 @@
 #include "absl/time/clock.h"
 #include "absl/time/time.h"
 #include "gtest/gtest.h"
-#include "src/dsp/constants.h"
 #include "src/dsp/dsp.h"
 #include "src/post_filter.h"
 #include "src/utils/common.h"
@@ -515,7 +514,7 @@ void ShowRange() {
   int first_pass_offset;
   if (bitdepth == 8) {
     // Derive an offset for 8 bit.
-    for (first_pass_offset = 1; - first_pass_offset > min;
+    for (first_pass_offset = 1; -first_pass_offset > min;
          first_pass_offset <<= 1) {
     }
     printf("  8bpp intermediate offset: %d.\n", first_pass_offset);

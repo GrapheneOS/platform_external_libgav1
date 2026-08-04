@@ -163,7 +163,6 @@ cc_library_static {
         "src/tile/bitstream/transform_size.cc",
         "src/tile/prediction.cc",
         "src/tile/tile.cc",
-        "src/tile_scratch_buffer.cc",
         "src/utils/bit_reader.cc",
         "src/utils/block_parameters_holder.cc",
         "src/utils/constants.cc",

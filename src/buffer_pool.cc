@@ -20,9 +20,15 @@
 #include <mutex>  // NOLINT (unapproved c++11 header)
 #include <new>
 
+#include "src/gav1/decoder_buffer.h"
+#include "src/gav1/frame_buffer.h"
+#include "src/gav1/status_code.h"
+#include "src/internal_frame_buffer_list.h"
+#include "src/symbol_decoder_context.h"
 #include "src/utils/common.h"
 #include "src/utils/constants.h"
 #include "src/utils/logging.h"
+#include "src/utils/types.h"
 
 namespace libgav1 {
 
@@ -167,7 +173,7 @@ RefCountedBufferPtr BufferPool::GetFreeBuffer() {
       buffer->frame_state_ = kFrameStateUnknown;
       buffer->hdr_cll_set_ = false;
       buffer->hdr_mdcv_set_ = false;
-      buffer->itut_t35_set_ = false;
+      buffer->itut_t35_count_ = 0;
       lock.unlock();
       return RefCountedBufferPtr(buffer, RefCountedBuffer::ReturnToBufferPool);
     }

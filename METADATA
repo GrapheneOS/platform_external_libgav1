@@ -7,15 +7,14 @@ description: "Google\'s decoder implementation of the AV1 video codec."
 third_party {
   license_type: NOTICE
   last_upgrade_date {
-    year: 2025
-    month: 1
-    day: 23
+    year: 2026
+    month: 6
+    day: 30
   }
   homepage: "http://go/libgav1-doc"
   identifier {
     type: "Git"
     value: "https://chromium.googlesource.com/codecs/libgav1"
-    version: "c05bf9be660cf170d7c26bd06bb42b3322180e58"
-    closest_version: "v0.20.0"
+    version: "c1deec657b32b911920c78e078cfd089faa77200"
   }
 }
