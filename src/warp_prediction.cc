@@ -98,6 +98,13 @@ int16_t GetShearParameter(int value) {
 
 }  // namespace
 
+// Workaround for a clang-r596125 crash on targets with SVE (ARMv9): the AArch64
+// backend fails with "Cannot select: nxv4i16 = truncate" on the SLP-vectorized
+// form of this function. clang-r584948b and clang-r614150 don't crash, so this
+// can be dropped after a toolchain update.
+#if defined(__clang__) && defined(__ARM_FEATURE_SVE)
+__attribute__((optnone, noinline))
+#endif
 bool SetupShear(GlobalMotion* const warp_params) {
   int16_t division_shift;
   int16_t division_factor;
